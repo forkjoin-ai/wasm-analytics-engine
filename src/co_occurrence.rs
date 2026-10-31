@@ -13,12 +13,7 @@ pub fn compute_co_occurrence(reflections: &[Reflection]) -> Vec<CoOccurrence> {
 
     for reflection in reflections {
         let emotions = reflection_emotions(reflection);
-
-        for i in 0..emotions.len() {
-            for j in (i + 1)..emotions.len() {
-                *co_occurrence_map.entry(ordered_pair(emotions[i], emotions[j])).or_insert(0) += 1;
-            }
-        }
+        accumulate_emotion_pairs(&emotions, &mut co_occurrence_map);
     }
 
     let mut result: Vec<CoOccurrence> = co_occurrence_map
@@ -39,6 +34,19 @@ pub fn compute_co_occurrence(reflections: &[Reflection]) -> Vec<CoOccurrence> {
     result.truncate(TOP_CO_OCCURRENCES);
 
     result
+}
+
+fn accumulate_emotion_pairs<'a>(
+    emotions: &[&'a str],
+    counts: &mut HashMap<(&'a str, &'a str), usize>,
+) {
+    for i in 0..emotions.len() {
+        for j in (i + 1)..emotions.len() {
+            *counts
+                .entry(ordered_pair(emotions[i], emotions[j]))
+                .or_insert(0) += 1;
+        }
+    }
 }
 
 /// Primary emotion followed by related emotions, borrowed from the reflection.
