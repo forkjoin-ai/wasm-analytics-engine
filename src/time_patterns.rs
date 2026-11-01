@@ -1,17 +1,21 @@
-use super::{Reflection, TimePattern, EmotionCount, TimePatternsResult};
+use super::{EmotionCount, Reflection, TimePattern, TimePatternsResult};
 use crate::calendar::{average, parse_date, split_date_time};
 use std::collections::HashMap;
 
 const DAY_NAMES: [&str; 7] = [
-    "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday",
+    "sunday",
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
 ];
 
 const TIME_OF_DAY_NAMES: [&str; 4] = ["morning", "afternoon", "evening", "night"];
 
 /// Compute time patterns from reflections
-pub fn compute_time_patterns(
-    reflections: &[Reflection],
-) -> TimePatternsResult {
+pub fn compute_time_patterns(reflections: &[Reflection]) -> TimePatternsResult {
     let mut day_of_week_map: HashMap<String, PatternData> = HashMap::new();
     let mut time_of_day_map: HashMap<String, PatternData> = HashMap::new();
     let mut month_map: HashMap<String, PatternData> = HashMap::new();
@@ -69,11 +73,13 @@ fn update_pattern_data(
     emotion_name: &str,
     intensity: Option<f64>,
 ) {
-    let data = map.entry(period.to_string()).or_insert_with(|| PatternData {
-        count: 0,
-        intensities: Vec::new(),
-        emotions: HashMap::new(),
-    });
+    let data = map
+        .entry(period.to_string())
+        .or_insert_with(|| PatternData {
+            count: 0,
+            intensities: Vec::new(),
+            emotions: HashMap::new(),
+        });
 
     data.count += 1;
     if let Some(int) = intensity {
@@ -86,10 +92,7 @@ fn update_pattern_data(
     emotion_entry.1 += 1;
 }
 
-fn format_patterns(
-    map: HashMap<String, PatternData>,
-    order: &[&str],
-) -> Vec<TimePattern> {
+fn format_patterns(map: HashMap<String, PatternData>, order: &[&str]) -> Vec<TimePattern> {
     let mut patterns: Vec<TimePattern> = map
         .into_iter()
         .map(|(period, data)| TimePattern {

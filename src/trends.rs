@@ -1,11 +1,9 @@
-use super::{Reflection, TrendDataPoint, EmotionCount, TrendsResult};
+use super::{EmotionCount, Reflection, TrendDataPoint, TrendsResult};
 use crate::calendar::{average, days_in_month, parse_date, split_date_time};
 use std::collections::HashMap;
 
 /// Compute trends over time (daily, weekly, monthly)
-pub fn compute_trends(
-    reflections: &[Reflection],
-) -> TrendsResult {
+pub fn compute_trends(reflections: &[Reflection]) -> TrendsResult {
     let mut daily_map: HashMap<String, TrendData> = HashMap::new();
     let mut weekly_map: HashMap<String, TrendData> = HashMap::new();
     let mut monthly_map: HashMap<String, TrendData> = HashMap::new();
@@ -16,7 +14,12 @@ pub fn compute_trends(
             None => continue,
         };
 
-        let daily = format!("{:04}-{:02}-{:02}", timestamp.year(), timestamp.month(), timestamp.day);
+        let daily = format!(
+            "{:04}-{:02}-{:02}",
+            timestamp.year(),
+            timestamp.month(),
+            timestamp.day
+        );
         let weekly = get_week_key(timestamp.year(), timestamp.month(), timestamp.day);
         let monthly = format!("{:04}-{:02}", timestamp.year(), timestamp.month());
 

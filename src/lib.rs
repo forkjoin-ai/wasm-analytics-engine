@@ -1,5 +1,5 @@
-use wasm_bindgen::prelude::*;
 use serde::{Deserialize, Serialize};
+use wasm_bindgen::prelude::*;
 
 // Initialize panic hook for better error messages
 #[wasm_bindgen(start)]
@@ -8,15 +8,15 @@ pub fn init() {
 }
 
 mod calendar;
-mod time_patterns;
 mod co_occurrence;
-mod trends;
 mod statistics;
+mod time_patterns;
+mod trends;
 
-use time_patterns::*;
 use co_occurrence::*;
-use trends::*;
 use statistics::*;
+use time_patterns::*;
+use trends::*;
 
 /// Reflection data structure
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -105,10 +105,10 @@ pub struct TimePatternsResult {
 }
 
 /// Calculate time patterns (day of week, time of day, month)
-/// 
+///
 /// # Arguments
 /// * `reflections_json` - JSON string of Reflection array
-/// 
+///
 /// # Returns
 /// JSON string with dayOfWeek, timeOfDay, and month patterns
 #[wasm_bindgen]
@@ -123,15 +123,16 @@ pub fn calculate_time_patterns(reflections_json: &str) -> String {
     }
 
     let result = compute_time_patterns(&reflections);
-    
-    serde_json::to_string(&result).unwrap_or_else(|_| "{\"dayOfWeek\":[],\"timeOfDay\":[],\"month\":[]}".to_string())
+
+    serde_json::to_string(&result)
+        .unwrap_or_else(|_| "{\"dayOfWeek\":[],\"timeOfDay\":[],\"month\":[]}".to_string())
 }
 
 /// Calculate emotion co-occurrence matrix
-/// 
+///
 /// # Arguments
 /// * `reflections_json` - JSON string of Reflection array
-/// 
+///
 /// # Returns
 /// JSON string of CoOccurrence array
 #[wasm_bindgen]
@@ -146,15 +147,15 @@ pub fn calculate_co_occurrence(reflections_json: &str) -> String {
     }
 
     let result = compute_co_occurrence(&reflections);
-    
+
     serde_json::to_string(&result).unwrap_or_else(|_| "[]".to_string())
 }
 
 /// Calculate trends over time (daily, weekly, monthly)
-/// 
+///
 /// # Arguments
 /// * `reflections_json` - JSON string of Reflection array
-/// 
+///
 /// # Returns
 /// JSON string with daily, weekly, and monthly trends
 #[wasm_bindgen]
@@ -169,22 +170,25 @@ pub fn calculate_trends(reflections_json: &str) -> String {
     }
 
     let result = compute_trends(&reflections);
-    
-    serde_json::to_string(&result).unwrap_or_else(|_| "{\"daily\":[],\"weekly\":[],\"monthly\":[]}".to_string())
+
+    serde_json::to_string(&result)
+        .unwrap_or_else(|_| "{\"daily\":[],\"weekly\":[],\"monthly\":[]}".to_string())
 }
 
 /// Calculate statistical aggregations (mean, median, percentiles)
-/// 
+///
 /// # Arguments
 /// * `values_json` - JSON string of number array
-/// 
+///
 /// # Returns
 /// JSON string with statistical metrics
 #[wasm_bindgen]
 pub fn calculate_statistics(values_json: &str) -> String {
     let values: Vec<f64> = match serde_json::from_str(values_json) {
         Ok(v) => v,
-        Err(_) => return "{\"mean\":0,\"median\":0,\"min\":0,\"max\":0,\"percentiles\":{}}".to_string(),
+        Err(_) => {
+            return "{\"mean\":0,\"median\":0,\"min\":0,\"max\":0,\"percentiles\":{}}".to_string()
+        }
     };
 
     if values.is_empty() {
@@ -192,8 +196,10 @@ pub fn calculate_statistics(values_json: &str) -> String {
     }
 
     let result = compute_statistics(&values);
-    
-    serde_json::to_string(&result).unwrap_or_else(|_| "{\"mean\":0,\"median\":0,\"min\":0,\"max\":0,\"percentiles\":{}}".to_string())
+
+    serde_json::to_string(&result).unwrap_or_else(|_| {
+        "{\"mean\":0,\"median\":0,\"min\":0,\"max\":0,\"percentiles\":{}}".to_string()
+    })
 }
 
 #[cfg(test)]
@@ -202,57 +208,58 @@ mod tests {
 
     #[test]
     fn test_calculate_time_patterns() {
-        let reflections = vec![
-            Reflection {
-                timestamp: "2024-01-15T10:00:00Z".to_string(),
-                emotion_id: Some("joy".to_string()),
-                emotion_name: Some("Joy".to_string()),
-                intensity: Some(7.0),
-                related_emotions: None,
-                location: None,
-                people: None,
-                coping_strategies: None,
-                mood_before: None,
-                mood_after: None,
-            },
-        ];
+        let reflections = vec![Reflection {
+            timestamp: "2024-01-15T10:00:00Z".to_string(),
+            emotion_id: Some("joy".to_string()),
+            emotion_name: Some("Joy".to_string()),
+            intensity: Some(7.0),
+            related_emotions: None,
+            location: None,
+            people: None,
+            coping_strategies: None,
+            mood_before: None,
+            mood_after: None,
+        }];
 
         let json = serde_json::to_string(&reflections).unwrap();
         let result = calculate_time_patterns(&json);
         let parsed: serde_json::Value = serde_json::from_str(&result).unwrap();
-        
+
         assert!(parsed.get("dayOfWeek").is_some());
     }
 
     #[test]
     fn test_calculate_co_occurrence() {
-        let reflections = vec![
-            Reflection {
-                timestamp: "2024-01-15T10:00:00Z".to_string(),
-                emotion_id: Some("joy".to_string()),
-                emotion_name: Some("Joy".to_string()),
-                intensity: Some(7.0),
-                related_emotions: Some(vec!["excitement".to_string()]),
-                location: None,
-                people: None,
-                coping_strategies: None,
-                mood_before: None,
-                mood_after: None,
-            },
-        ];
+        let reflections = vec![Reflection {
+            timestamp: "2024-01-15T10:00:00Z".to_string(),
+            emotion_id: Some("joy".to_string()),
+            emotion_name: Some("Joy".to_string()),
+            intensity: Some(7.0),
+            related_emotions: Some(vec!["excitement".to_string()]),
+            location: None,
+            people: None,
+            coping_strategies: None,
+            mood_before: None,
+            mood_after: None,
+        }];
 
         let json = serde_json::to_string(&reflections).unwrap();
         let result = calculate_co_occurrence(&json);
-        let parsed: Vec<CoOccurrence> = serde_json::from_str(&result)
-            .expect("co-occurrence result should be valid JSON");
+        let parsed: Vec<CoOccurrence> =
+            serde_json::from_str(&result).expect("co-occurrence result should be valid JSON");
 
         // Should have exactly one co-occurrence pair (joy + excitement)
-        assert_eq!(parsed.len(), 1, "Expected one co-occurrence pair for joy+excitement");
+        assert_eq!(
+            parsed.len(),
+            1,
+            "Expected one co-occurrence pair for joy+excitement"
+        );
         let pair = &parsed[0].emotion_pair;
         assert!(
             (pair[0] == "excitement" && pair[1] == "joy")
                 || (pair[0] == "joy" && pair[1] == "excitement"),
-            "Expected joy and excitement pair, got: {:?}", pair
+            "Expected joy and excitement pair, got: {:?}",
+            pair
         );
     }
 
@@ -277,6 +284,9 @@ mod tests {
     #[test]
     fn test_calculate_statistics_invalid_json() {
         let result = calculate_statistics("not valid json");
-        assert_eq!(result, "{\"mean\":0,\"median\":0,\"min\":0,\"max\":0,\"percentiles\":{}}");
+        assert_eq!(
+            result,
+            "{\"mean\":0,\"median\":0,\"min\":0,\"max\":0,\"percentiles\":{}}"
+        );
     }
 }

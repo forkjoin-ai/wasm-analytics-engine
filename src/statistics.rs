@@ -41,7 +41,7 @@ pub fn compute_statistics(values: &[f64]) -> StatisticsResult {
     // Calculate percentiles
     let mut percentiles = HashMap::new();
     let percentiles_to_calc = [10, 25, 50, 75, 90, 95, 99];
-    
+
     for p in &percentiles_to_calc {
         let index = ((*p as f64 / 100.0) * (sorted.len() - 1) as f64).round() as usize;
         let value = sorted[index.min(sorted.len() - 1)];

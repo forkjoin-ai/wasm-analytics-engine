@@ -1,4 +1,4 @@
-use super::{Reflection, CoOccurrence};
+use super::{CoOccurrence, Reflection};
 use std::collections::HashMap;
 
 /// Maximum number of co-occurrence pairs returned, ordered by count.
@@ -55,7 +55,13 @@ fn reflection_emotions(reflection: &Reflection) -> Vec<&str> {
         .emotion_id
         .as_deref()
         .into_iter()
-        .chain(reflection.related_emotions.iter().flatten().map(String::as_str))
+        .chain(
+            reflection
+                .related_emotions
+                .iter()
+                .flatten()
+                .map(String::as_str),
+        )
         .collect()
 }
 
@@ -106,7 +112,8 @@ mod tests {
         assert!(
             (pair[0] == "deep-sadness" && pair[1] == "mixed-joy")
                 || (pair[0] == "mixed-joy" && pair[1] == "deep-sadness"),
-            "Expected hyphenated emotion IDs to be preserved, got: {:?}", pair
+            "Expected hyphenated emotion IDs to be preserved, got: {:?}",
+            pair
         );
     }
 
@@ -128,7 +135,10 @@ mod tests {
 
         let result = compute_co_occurrence(&reflections);
         assert_eq!(result.len(), 1);
-        assert_eq!(result[0].emotion_pair, ["calm".to_string(), "joy".to_string()]);
+        assert_eq!(
+            result[0].emotion_pair,
+            ["calm".to_string(), "joy".to_string()]
+        );
         assert_eq!(result[0].count, 2);
         assert_eq!(result[0].percentage, 100.0);
     }
