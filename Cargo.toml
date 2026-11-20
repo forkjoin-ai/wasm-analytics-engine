@@ -1,9 +1,9 @@
 [package]
+
 name = "affectively-analytics-engine"
 version = "1.0.0"
 authors = ["AFFECTIVELY <opensource@affectively.ai>"]
-edition = "2021"
-license = "MIT"
+edition = "2021"license = "MPL-2.0"
 description = "High-performance analytics engine for WebAssembly - metrics, events, aggregations"
 repository = "https://github.com/affectively-ai/wasm-analytics-engine"
 keywords = ["wasm", "analytics", "metrics", "events"]

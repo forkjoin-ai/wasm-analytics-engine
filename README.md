@@ -7,7 +7,7 @@ The purpose of this architecture is bounded analytics in WASM. Typed input and o
 High-performance WebAssembly analytics engine written in Rust.
 
 [![npm](https://img.shields.io/npm/v/@affectively/wasm-analytics-engine.svg)](https://www.npmjs.com/package/@affectively/wasm-analytics-engine)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-brightgreen.svg)](https://opensource.org/licenses/MPL-2.0)
 
 ## Features
 
@@ -36,7 +36,7 @@ const metrics = aggregate_metrics(events, ['pageviews', 'sessions']);
 
 ## License
 
-MIT License
+Mozilla Public License 2.0
 
 ---
 
