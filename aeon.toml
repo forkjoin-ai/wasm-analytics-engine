@@ -84,7 +84,7 @@ a = "Yes. The default build targets the web; a Node build is also available via 
 
 [site.footer]
 quote = "Analytics at WebAssembly speed — metrics, events, aggregations, and funnels in compiled Rust."
-license = "MIT"
+license = "MPL-2.0"
 copyright = "© 2026 AFFECTIVELY · wasm-analytics-engine contributors"
 
 [[site.footer.column]]
