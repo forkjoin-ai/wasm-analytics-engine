@@ -2,7 +2,8 @@
 
 ## Purpose, architecture, and failure boundaries
 
-The purpose of this architecture is bounded analytics in WASM. Typed input and output schemas, memory limits, and deterministic operations form the API contract. Malformed data, allocation failure, non-finite output, or unsupported modules reject. Treat modules and datasets as untrusted; tests do not establish causal interpretation.
+Bounded analytics in WASM. Typed input and output schemas, memory limits, and deterministic operations form the API contract. Malformed data, allocation failure, non-finite output, or unsupported modules reject. Treat modules and datasets as untrusted; tests do not establish causal interpretation.
+
 
 High-performance WebAssembly analytics engine written in Rust.
 
@@ -41,3 +42,5 @@ Mozilla Public License 2.0
 ---
 
 Made with ️ by [AFFECTIVELY](https://affectively.ai)
+
+Last verified: 2026-12-09 · `https://img.shields.io/npm/v/@affectively/wasm-analytics-engine.svg` answered `200`.
