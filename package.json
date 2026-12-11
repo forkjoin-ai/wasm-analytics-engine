@@ -35,5 +35,9 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "exports": {
+    ".": "pkg/wasm_analytics_engine.js",
+    "./package.json": "./package.json"
   }
 }
